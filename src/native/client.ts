@@ -317,7 +317,8 @@ function buildConnectedClient(
   binding: NativeBinding,
   mode: NativeClient["mode"],
   socketPath: string,
-  failClosed: boolean
+  failClosed: boolean,
+  agentId: string | undefined
 ): NativeClient {
   let handlePromise: Promise<object> | undefined;
   let activeHandle: object | undefined;
@@ -328,8 +329,10 @@ function buildConnectedClient(
   const getHandle = async (): Promise<object> => {
     handlePromise ??= binding
       // Forward the npm package version so it is signed into the handshake
-      // (AAASM-3683); agent id is wired at register time, not connect.
-      .connect(socketPath, undefined, sdkVersion)
+      // (AAASM-3683) and the agent id the proof is signed for (AAASM-6520). An
+      // empty id would be signed as empty and the runtime would drop the
+      // session, denying every governed call under enforce.
+      .connect(socketPath, agentId, sdkVersion)
       .then((handle) => {
         activeHandle = handle;
         return handle;
@@ -449,7 +452,7 @@ export function createNativeClient(options: InitAssemblyOptions): NativeClient {
   const failClosed = options.failClosed ?? false;
 
   if (mode === "napi-inprocess") {
-    return buildConnectedClient(loadNativeBinding(), "napi-inprocess", options.gateway, failClosed);
+    return buildConnectedClient(loadNativeBinding(), "napi-inprocess", options.gateway, failClosed, options.agentId);
   }
 
   let binding: NativeBinding;
@@ -458,5 +461,5 @@ export function createNativeClient(options: InitAssemblyOptions): NativeClient {
   } catch {
     return buildStubClient("grpc-sidecar");
   }
-  return buildConnectedClient(binding, "grpc-sidecar", options.gateway, failClosed);
+  return buildConnectedClient(binding, "grpc-sidecar", options.gateway, failClosed, options.agentId);
 }
