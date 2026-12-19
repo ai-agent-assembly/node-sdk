@@ -671,6 +671,30 @@ describe("createNativeClient", () => {
     await client.close();
   });
 
+  it("forwards the agent id to the native connect so the handshake proof is signed for it (AAASM-6520)", async () => {
+    const binding = {
+      connect: vi.fn(async () => ({ id: "handle-agent-id" })),
+      sendEvent: vi.fn(() => undefined),
+      queryPolicy: vi.fn(() => ({ decision: "allow", reason: "" })),
+      disconnect: vi.fn(async () => undefined)
+    } satisfies MockBinding;
+
+    const mod = await loadNativeClientWithBinding(() => binding);
+
+    const client = mod.createNativeClient({
+      gateway: "/tmp/aa.sock",
+      apiKey: "test-key",
+      mode: "napi-inprocess",
+      agentId: "agent-6520"
+    });
+    await client.queryPolicy({ action: "warmup" });
+
+    // An undefined agent id is signed as empty; the runtime then drops the
+    // session and every governed call denies under enforce.
+    expect((binding.connect.mock.calls as unknown[][])[0]?.[1]).toBe("agent-6520");
+    await client.close();
+  });
+
   it("resolveSdkVersion returns the package version when present", async () => {
     const mod = await loadNativeClientWithRequire(() => (request: string) => {
       if (request === "@agent-assembly/sdk/package.json") {
