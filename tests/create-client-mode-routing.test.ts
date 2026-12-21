@@ -62,6 +62,22 @@ describe("createClient mode routing (AAASM-3050)", () => {
     await client.close();
   });
 
+  it("napi-inprocess: the native connect is signed for the configured agent id (AAASM-6520)", async () => {
+    const binding = makeBinding("allow");
+    const mod = await loadCreateClientWithBinding(binding);
+
+    const client = mod.createClient({
+      gatewayUrl: "/tmp/aa.sock",
+      apiKey: "k",
+      agentId: "agent-1",
+      mode: "napi-inprocess"
+    });
+    await client.check({ action: "tool_call", toolName: "ls", args: [], runId: "run-1" });
+
+    expect((binding.connect.mock.calls as unknown[][])[0]?.[1]).toBe("agent-1");
+    await client.close();
+  });
+
   it("napi-inprocess: a runtime ALLOW maps to a neutral decision", async () => {
     const binding = makeBinding("allow");
     const mod = await loadCreateClientWithBinding(binding);
