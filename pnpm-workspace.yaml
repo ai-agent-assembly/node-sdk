@@ -24,14 +24,14 @@ overrides:
   # raise. Deliberately kept inside 3.x: fast-uri 4.x is published, but ^3.0.1
   # does not admit it, so a 4.x floor here would force a resolution the
   # dependent never declared.
-  fast-uri: ^3.1.8
+  fast-uri: ^3.1.9
   esbuild: '>=0.28.1'
   protobufjs: ^7.6.1
-  ws: '>=8.21.0'
+  ws: '>=8.23.0'
   # GHSA-587h-7wmj-h5pm (high): vite <=6.4.3, reached via vitest>@vitest/mocker.
-  vite: ^6.4.4
-  hono: ^4.13.5
-  '@hono/node-server': ^2.0.11
+  vite: ^6.4.6
+  hono: ^4.13.16
+  '@hono/node-server': ^2.1.6
   # Four advisories at two fix levels: GHSA-2vr4-cq9g-pvrc and
   # GHSA-rpw4-54j3-4h4q are fixed in 10.5.1, GHSA-h3mg-xc3c-68pw and
   # GHSA-j6r3-76f7-8jcv in 10.7.1. ^10.7.1 is the single floor that clears all
@@ -47,9 +47,13 @@ overrides:
   #
   # Removal condition: drop this entry once an express-rate-limit release
   # declares ip-address >= 10.7.1 (as a range or as a newer exact pin).
-  ip-address: ^10.7.1
-  qs: ^6.16.0
-  tar: ^7.5.21
+  ip-address: ^10.7.4
+  qs: ^6.16.1
+  # GHSA-5qxq-cgm8-6j7r and 20+ sibling node-tar advisories; fixed in 8.0.2. Reached only via
+  # grpc-tools>@mapbox/node-pre-gyp (dev-time protoc download), never shipped.
+  tar: ^8.0.2
+  cross-spawn: ^7.1.1
+  semver@7: ^7.8.6
   uuid: '>=11.1.1'
   '@langchain/core': ^1.2.1
   # GHSA-27r3-jxmh-p828 (high, DoS via trailing bytes after compressed body):
