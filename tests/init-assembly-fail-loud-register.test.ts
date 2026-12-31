@@ -79,6 +79,9 @@ describe("initAssembly fail-loud when the native binding is unavailable (AAASM-4
     // aa-sdk-client binding.
     expect(ctx.registered).toBe(true);
     expect(binding.connect).toHaveBeenCalled();
+    // AAASM-6520: the handshake is signed for the id the agent registers under;
+    // an undefined connect id makes the runtime drop the session.
+    expect((binding.connect.mock.calls as unknown[][])[0]?.[1]).toBe("agent-x");
     expect(binding.register).toHaveBeenCalledOnce();
     expect(collectStderr(stderr)).not.toContain("NOT registered");
 
