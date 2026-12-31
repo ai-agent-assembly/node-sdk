@@ -79,7 +79,7 @@ importers:
         version: 5.4.2
       langchain:
         specifier: ^1.5.3
-        version: 1.5.15(@langchain/core@1.2.2(@opentelemetry/api@1.9.1)(openai@6.35.0(ws@8.23.4)(zod@4.6.7))(ws@8.23.4))(@opentelemetry/api@1.9.1)(openai@6.35.0(ws@8.23.4)(zod@4.6.7))(ws@8.23.4)
+        version: 1.5.16(@langchain/core@1.2.2(@opentelemetry/api@1.9.1)(openai@6.35.0(ws@8.23.4)(zod@4.6.7))(ws@8.23.4))(@opentelemetry/api@1.9.1)(openai@6.35.0(ws@8.23.4)(zod@4.6.7))(ws@8.23.4)
       prettier:
         specifier: ^3.9.5
         version: 3.9.9
@@ -579,14 +579,14 @@ packages:
     resolution: {integrity: sha512-KfjEOT6sCg0vvItagfEtGpmrGoLMGfma4Affb5BGEqPmS2YR3AxW54pABSkhQlzCehTB+0BnLquAe1lGF4J9zQ==}
     engines: {node: '>=20'}
 
-  '@langchain/langgraph-checkpoint@1.1.5':
-    resolution: {integrity: sha512-BwDwl5VeTOh6CVuiIPgsUgfK51vTJDMSbFcSCUfjJWsl8/DPdK/mbv+ejxJstkSk/BlSPMP4JfXWcN6jD2ea2Q==}
+  '@langchain/langgraph-checkpoint@1.1.6':
+    resolution: {integrity: sha512-CpDMGTY4Y6qzoGewMoL8MS9Ej35vyrrchbRpKCtUDWnHhrf4lbHp7wnu9dsHaavB3Z+M6aVRl+9GNQbIJVV1dg==}
     engines: {node: '>=18'}
     peerDependencies:
       '@langchain/core': ^1.2.1
 
-  '@langchain/langgraph-sdk@1.12.0':
-    resolution: {integrity: sha512-F3AOZjKZRUGmE3FzY+RaVZI6WzXOkwnuF7jqgto6rDPSnO9OdVdYGvwGDi3jjRGf5xLoDtX2dpsR9z5KptU+5A==}
+  '@langchain/langgraph-sdk@1.12.3':
+    resolution: {integrity: sha512-o5Qd1pepsJKHmHGIcWhOlZe2fvlPs2AEkVOxqzbL3R8IiMBPH2gNG8/kwK36czEnagiJtu4RUn02mKbGRwd5dQ==}
     peerDependencies:
       '@langchain/core': ^1.2.1
       react: ^18 || ^19
@@ -597,8 +597,8 @@ packages:
       react-dom:
         optional: true
 
-  '@langchain/langgraph@1.4.18':
-    resolution: {integrity: sha512-yrMMJ9hk2NVMD2xU2WoVrgFawAU6s/RzEl/dX9BhlyxZHazo1wHY35z4K2BIBzTUh4z3giCzrUoqRAqW2CWpWg==}
+  '@langchain/langgraph@1.4.21':
+    resolution: {integrity: sha512-0LRyRw594IO98etnnBCM6nhckVjWGNnObpdaQij1e+u+GsUwGvn9P4/P42UAJG56WFF72A9n93WwCOW7Mq9yug==}
     engines: {node: '>=18'}
     peerDependencies:
       '@langchain/core': ^1.2.1
@@ -1897,14 +1897,14 @@ packages:
   keyv@5.6.0:
     resolution: {integrity: sha512-CYDD3SOtsHtyXeEORYRx2qBtpDJFjRTGXUtmNEMGyzYOKj1TE3tycdlho7kA1Ufx9OYWZzg52QFBGALTirzDSw==}
 
-  langchain@1.5.15:
-    resolution: {integrity: sha512-AlXdwsNf9e3e9QbGkW+qgII3QNdr/tntQPijobQAt5rNG/4O6ggOpVkH79+CegFDPFpR0/8LYAJbP54jCHaqmA==}
+  langchain@1.5.16:
+    resolution: {integrity: sha512-t5DvkNvySgkNAjWLJ5lIvg2R2WJJ/uF7hHtaSIwUEUUv/YzynzbtJLovwhIw0W1HdOnBbao6dkWOZthKjwBUPQ==}
     engines: {node: '>=20'}
     peerDependencies:
       '@langchain/core': ^1.2.1
 
-  langsmith@0.10.7:
-    resolution: {integrity: sha512-fJNo7sUXJESn6t02gxm+9yAWOaJqSRsqzl/t8FA3dngrTYvJ4Z14w4r6HtrATVw/Kv/l88/DvcYDIRGBupfg0w==}
+  langsmith@0.10.11:
+    resolution: {integrity: sha512-99ySd5piFC/y0kyKxlUODamdxYuHs0Sbnz47mop0SypvOaRT8REuB1vd8QpESBag8sHW0QPSXvUbhXpn2+v9yQ==}
     peerDependencies:
       '@opentelemetry/api': '*'
       '@opentelemetry/exporter-trace-otlp-proto': '*'
@@ -2905,7 +2905,7 @@ snapshots:
       '@cfworker/json-schema': 4.1.1
       '@standard-schema/spec': 1.1.0
       js-tiktoken: 1.0.21
-      langsmith: 0.10.7(@opentelemetry/api@1.9.1)(openai@6.35.0(ws@8.23.4)(zod@4.6.7))(ws@8.23.4)
+      langsmith: 0.10.11(@opentelemetry/api@1.9.1)(openai@6.35.0(ws@8.23.4)(zod@4.6.7))(ws@8.23.4)
       mustache: 4.2.0
       p-queue: 6.6.2
       zod: 4.6.7
@@ -2916,11 +2916,11 @@ snapshots:
       - openai
       - ws
 
-  '@langchain/langgraph-checkpoint@1.1.5(@langchain/core@1.2.2(@opentelemetry/api@1.9.1)(openai@6.35.0(ws@8.23.4)(zod@4.6.7))(ws@8.23.4))':
+  '@langchain/langgraph-checkpoint@1.1.6(@langchain/core@1.2.2(@opentelemetry/api@1.9.1)(openai@6.35.0(ws@8.23.4)(zod@4.6.7))(ws@8.23.4))':
     dependencies:
       '@langchain/core': 1.2.2(@opentelemetry/api@1.9.1)(openai@6.35.0(ws@8.23.4)(zod@4.6.7))(ws@8.23.4)
 
-  '@langchain/langgraph-sdk@1.12.0(@langchain/core@1.2.2(@opentelemetry/api@1.9.1)(openai@6.35.0(ws@8.23.4)(zod@4.6.7))(ws@8.23.4))':
+  '@langchain/langgraph-sdk@1.12.3(@langchain/core@1.2.2(@opentelemetry/api@1.9.1)(openai@6.35.0(ws@8.23.4)(zod@4.6.7))(ws@8.23.4))':
     dependencies:
       '@langchain/core': 1.2.2(@opentelemetry/api@1.9.1)(openai@6.35.0(ws@8.23.4)(zod@4.6.7))(ws@8.23.4)
       '@langchain/protocol': 0.0.19
@@ -2928,11 +2928,11 @@ snapshots:
       p-queue: 9.3.3
       p-retry: 7.1.1
 
-  '@langchain/langgraph@1.4.18(@langchain/core@1.2.2(@opentelemetry/api@1.9.1)(openai@6.35.0(ws@8.23.4)(zod@4.6.7))(ws@8.23.4))(zod@4.6.7)':
+  '@langchain/langgraph@1.4.21(@langchain/core@1.2.2(@opentelemetry/api@1.9.1)(openai@6.35.0(ws@8.23.4)(zod@4.6.7))(ws@8.23.4))(zod@4.6.7)':
     dependencies:
       '@langchain/core': 1.2.2(@opentelemetry/api@1.9.1)(openai@6.35.0(ws@8.23.4)(zod@4.6.7))(ws@8.23.4)
-      '@langchain/langgraph-checkpoint': 1.1.5(@langchain/core@1.2.2(@opentelemetry/api@1.9.1)(openai@6.35.0(ws@8.23.4)(zod@4.6.7))(ws@8.23.4))
-      '@langchain/langgraph-sdk': 1.12.0(@langchain/core@1.2.2(@opentelemetry/api@1.9.1)(openai@6.35.0(ws@8.23.4)(zod@4.6.7))(ws@8.23.4))
+      '@langchain/langgraph-checkpoint': 1.1.6(@langchain/core@1.2.2(@opentelemetry/api@1.9.1)(openai@6.35.0(ws@8.23.4)(zod@4.6.7))(ws@8.23.4))
+      '@langchain/langgraph-sdk': 1.12.3(@langchain/core@1.2.2(@opentelemetry/api@1.9.1)(openai@6.35.0(ws@8.23.4)(zod@4.6.7))(ws@8.23.4))
       '@langchain/protocol': 0.0.19
       '@standard-schema/spec': 1.1.0
       zod: 4.6.7
@@ -4196,12 +4196,12 @@ snapshots:
     dependencies:
       '@keyv/serialize': 1.1.1
 
-  langchain@1.5.15(@langchain/core@1.2.2(@opentelemetry/api@1.9.1)(openai@6.35.0(ws@8.23.4)(zod@4.6.7))(ws@8.23.4))(@opentelemetry/api@1.9.1)(openai@6.35.0(ws@8.23.4)(zod@4.6.7))(ws@8.23.4):
+  langchain@1.5.16(@langchain/core@1.2.2(@opentelemetry/api@1.9.1)(openai@6.35.0(ws@8.23.4)(zod@4.6.7))(ws@8.23.4))(@opentelemetry/api@1.9.1)(openai@6.35.0(ws@8.23.4)(zod@4.6.7))(ws@8.23.4):
     dependencies:
       '@langchain/core': 1.2.2(@opentelemetry/api@1.9.1)(openai@6.35.0(ws@8.23.4)(zod@4.6.7))(ws@8.23.4)
-      '@langchain/langgraph': 1.4.18(@langchain/core@1.2.2(@opentelemetry/api@1.9.1)(openai@6.35.0(ws@8.23.4)(zod@4.6.7))(ws@8.23.4))(zod@4.6.7)
-      '@langchain/langgraph-checkpoint': 1.1.5(@langchain/core@1.2.2(@opentelemetry/api@1.9.1)(openai@6.35.0(ws@8.23.4)(zod@4.6.7))(ws@8.23.4))
-      langsmith: 0.10.7(@opentelemetry/api@1.9.1)(openai@6.35.0(ws@8.23.4)(zod@4.6.7))(ws@8.23.4)
+      '@langchain/langgraph': 1.4.21(@langchain/core@1.2.2(@opentelemetry/api@1.9.1)(openai@6.35.0(ws@8.23.4)(zod@4.6.7))(ws@8.23.4))(zod@4.6.7)
+      '@langchain/langgraph-checkpoint': 1.1.6(@langchain/core@1.2.2(@opentelemetry/api@1.9.1)(openai@6.35.0(ws@8.23.4)(zod@4.6.7))(ws@8.23.4))
+      langsmith: 0.10.11(@opentelemetry/api@1.9.1)(openai@6.35.0(ws@8.23.4)(zod@4.6.7))(ws@8.23.4)
       zod: 4.6.7
     transitivePeerDependencies:
       - '@opentelemetry/api'
@@ -4212,7 +4212,7 @@ snapshots:
       - react-dom
       - ws
 
-  langsmith@0.10.7(@opentelemetry/api@1.9.1)(openai@6.35.0(ws@8.23.4)(zod@4.6.7))(ws@8.23.4):
+  langsmith@0.10.11(@opentelemetry/api@1.9.1)(openai@6.35.0(ws@8.23.4)(zod@4.6.7))(ws@8.23.4):
     dependencies:
       p-queue: 6.6.2
     optionalDependencies:
