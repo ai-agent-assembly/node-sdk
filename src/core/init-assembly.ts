@@ -298,6 +298,7 @@ export function createClient(
         gateway: config.gatewayUrl ?? "",
         apiKey: config.apiKey ?? "",
         mode: "napi-inprocess",
+        ...(config.agentId ? { agentId: config.agentId } : {}),
         // AAASM-4013: under enforce, a runtime that returns no authoritative
         // verdict (fail-open sentinel / unknown decision) must deny, not allow.
         // AAASM-4172: an omitted posture defaults to enforce (py/go parity).
@@ -813,6 +814,7 @@ export async function initAssembly(config: AssemblyConfig = {}): Promise<Assembl
       gateway: resolvedGatewayUrl,
       apiKey: resolvedApiKey,
       mode: resolvedConfig.mode === "napi-inprocess" ? "napi-inprocess" : "grpc-sidecar",
+      ...(resolvedConfig.agentId ? { agentId: resolvedConfig.agentId } : {}),
       // AAASM-4013: under enforce, a runtime that returns no authoritative
       // verdict (fail-open sentinel / unknown decision) must deny, not allow.
       // AAASM-4172: an omitted posture defaults to enforce (py/go parity).
